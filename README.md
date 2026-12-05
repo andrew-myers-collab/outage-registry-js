@@ -3,6 +3,8 @@ DEMONSTRATION with synthetic data only. Do not enter real personal data.
 
 # outage-registry-js
 
+[![ci](https://github.com/andrew-myers-collab/outage-registry-js/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/outage-registry-js/actions/workflows/ci.yml)
+
 ## Problem
 
 During a power outage, a neighborhood group may want to check on people who use powered medical devices. A list of such people is sensitive. This tool keeps a minimal, opt-in, expiring registry in one local SQLite file. It holds codes only, records consent with an expiry date, keeps a hash-chained audit log, and has a scanner that shows the file holds no names, phones, e-mails, or street addresses.
