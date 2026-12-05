@@ -1,0 +1,124 @@
+{
+  "description": "Edges: zone floor of 5, expiry on today, 0 and 168 hours, ties, clamp, and input errors.",
+  "now": "2026-06-15",
+  "rows": [
+    {
+      "code": "HH-0001",
+      "zone": "Z03",
+      "device_class": "OXY",
+      "backup_hours": 0,
+      "contact_ref": "REF-0001",
+      "consent_date": "2026-06-01",
+      "consent_expires": "2026-06-15"
+    },
+    {
+      "code": "HH-0002",
+      "zone": "Z03",
+      "device_class": "OXY",
+      "backup_hours": 168,
+      "contact_ref": "REF-0002",
+      "consent_date": "2026-06-01",
+      "consent_expires": "2099-01-01"
+    },
+    {
+      "code": "HH-0003",
+      "zone": "Z03",
+      "device_class": "OXY",
+      "backup_hours": 5,
+      "contact_ref": "REF-0003",
+      "consent_date": "2026-06-01",
+      "consent_expires": "2099-01-01"
+    },
+    {
+      "code": "HH-0004",
+      "zone": "Z03",
+      "device_class": "OXY",
+      "backup_hours": 5,
+      "contact_ref": "REF-0004",
+      "consent_date": "2026-06-01",
+      "consent_expires": "2099-01-01"
+    },
+    {
+      "code": "HH-0005",
+      "zone": "Z03",
+      "device_class": "OXY",
+      "backup_hours": 48,
+      "contact_ref": "REF-0005",
+      "consent_date": "2026-06-01",
+      "consent_expires": "2099-01-01"
+    },
+    {
+      "code": "HH-0006",
+      "zone": "Z03",
+      "device_class": "OXY",
+      "backup_hours": 3,
+      "contact_ref": "REF-0006",
+      "consent_date": "2026-06-01",
+      "consent_expires": "2026-06-14"
+    },
+    {
+      "code": "HH-0011",
+      "zone": "Z04",
+      "device_class": "OXY",
+      "backup_hours": 10,
+      "contact_ref": "REF-0011",
+      "consent_date": "2026-06-01",
+      "consent_expires": "2026-06-14"
+    },
+    {
+      "code": "HH-0012",
+      "zone": "Z04",
+      "device_class": "OXY",
+      "backup_hours": 10,
+      "contact_ref": "REF-0012",
+      "consent_date": "2026-06-01",
+      "consent_expires": "2026-06-14"
+    },
+    {
+      "code": "HH-0013",
+      "zone": "Z04",
+      "device_class": "OXY",
+      "backup_hours": 10,
+      "contact_ref": "REF-0013",
+      "consent_date": "2026-06-01",
+      "consent_expires": "2099-01-01"
+    },
+    {
+      "code": "HH-0014",
+      "zone": "Z04",
+      "device_class": "OXY",
+      "backup_hours": 10,
+      "contact_ref": "REF-0014",
+      "consent_date": "2026-06-01",
+      "consent_expires": "2099-01-01"
+    },
+    {
+      "code": "HH-0015",
+      "zone": "Z04",
+      "device_class": "OXY",
+      "backup_hours": 10,
+      "contact_ref": "REF-0015",
+      "consent_date": "2026-06-01",
+      "consent_expires": "2099-01-01"
+    },
+    {
+      "code": "HH-0016",
+      "zone": "Z04",
+      "device_class": "OXY",
+      "backup_hours": 10,
+      "contact_ref": "REF-0016",
+      "consent_date": "2026-06-01",
+      "consent_expires": "2099-01-01"
+    },
+    {
+      "code": "HH-0017",
+      "zone": "Z04",
+      "device_class": "OXY",
+      "backup_hours": 10,
+      "contact_ref": "REF-0017",
+      "consent_date": "2026-06-01",
+      "consent_expires": "2099-01-01"
+    }
+  ],
+  "sql": []
+}

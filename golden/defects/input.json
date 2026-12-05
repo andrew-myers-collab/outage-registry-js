@@ -1,0 +1,84 @@
+{
+  "description": "Planted defects: PII-like text in cells, a broken audit chain, a zone that is too small.",
+  "now": "2026-06-15",
+  "rows": [
+    {
+      "code": "HH-0001",
+      "zone": "Z03",
+      "device_class": "OXY",
+      "backup_hours": 10,
+      "contact_ref": "REF-0001",
+      "consent_date": "nobody@example.invalid",
+      "consent_expires": "2099-01-01"
+    },
+    {
+      "code": "HH-0002",
+      "zone": "Z03",
+      "device_class": "OXY",
+      "backup_hours": 10,
+      "contact_ref": "REF-0002",
+      "consent_date": "(555) 010-0199",
+      "consent_expires": "2099-01-01"
+    },
+    {
+      "code": "HH-0003",
+      "zone": "Z03",
+      "device_class": "OXY",
+      "backup_hours": 10,
+      "contact_ref": "REF-0003",
+      "consent_date": "000-00-0000",
+      "consent_expires": "2099-01-01"
+    },
+    {
+      "code": "HH-0004",
+      "zone": "Z03",
+      "device_class": "OXY",
+      "backup_hours": 10,
+      "contact_ref": "REF-0004",
+      "consent_date": "12 sample Rd",
+      "consent_expires": "2099-01-01"
+    },
+    {
+      "code": "HH-0005",
+      "zone": "Z03",
+      "device_class": "OXY",
+      "backup_hours": 10,
+      "contact_ref": "REF-0005",
+      "consent_date": "Sample Placeholder",
+      "consent_expires": "2099-01-01"
+    },
+    {
+      "code": "HH-0006",
+      "zone": "Z05",
+      "device_class": "OXY",
+      "backup_hours": 10,
+      "contact_ref": "REF-0006",
+      "consent_date": "2026-06-01",
+      "consent_expires": "2099-01-01"
+    },
+    {
+      "code": "HH-0007",
+      "zone": "Z05",
+      "device_class": "OXY",
+      "backup_hours": 10,
+      "contact_ref": "REF-0007",
+      "consent_date": "2026-06-01",
+      "consent_expires": "2099-01-01"
+    },
+    {
+      "code": "HH-0008",
+      "zone": "Z05",
+      "device_class": "OXY",
+      "backup_hours": 10,
+      "contact_ref": "REF-0008",
+      "consent_date": "2026-06-01",
+      "consent_expires": "2099-01-01"
+    }
+  ],
+  "sql": [
+    "CREATE TABLE notes (body TEXT)",
+    "INSERT INTO notes VALUES ('Demo Zone Household')",
+    "INSERT INTO notes VALUES ('Another Fake Person')",
+    "UPDATE audit SET actor='ZZ' WHERE id=1"
+  ]
+}

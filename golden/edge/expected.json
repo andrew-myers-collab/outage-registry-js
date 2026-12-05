@@ -1,0 +1,476 @@
+[
+  {
+    "argv": [
+      "outage",
+      "--db",
+      "{DB}",
+      "--zone",
+      "Z03"
+    ],
+    "exit": 0,
+    "stdout": "zone=Z03 households=6 skipped_expired=1\ncode     zone  device_class  backup_hours_left  contact_ref\nHH-0001  Z03   OXY           0                  REF-0001\nHH-0003  Z03   OXY           5                  REF-0003\nHH-0004  Z03   OXY           5                  REF-0004\nHH-0005  Z03   OXY           48                 REF-0005\nHH-0002  Z03   OXY           168                REF-0002\nIf a person is in danger, call emergency services first.\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "outage",
+      "--db",
+      "{DB}",
+      "--zone",
+      "Z03",
+      "--hours",
+      "200",
+      "--format",
+      "csv"
+    ],
+    "exit": 0,
+    "stdout": "code,zone,device_class,backup_hours_left,contact_ref\nHH-0001,Z03,OXY,0,REF-0001\nHH-0002,Z03,OXY,0,REF-0002\nHH-0003,Z03,OXY,0,REF-0003\nHH-0004,Z03,OXY,0,REF-0004\nHH-0005,Z03,OXY,0,REF-0005\n",
+    "stderr": "zone=Z03 households=6 skipped_expired=1\n"
+  },
+  {
+    "argv": [
+      "outage",
+      "--db",
+      "{DB}",
+      "--zone",
+      "Z04",
+      "--hours",
+      "5"
+    ],
+    "exit": 0,
+    "stdout": "zone=Z04 households=7 skipped_expired=2\ncode     zone  device_class  backup_hours_left  contact_ref\nHH-0013  Z04   OXY           5                  REF-0013\nHH-0014  Z04   OXY           5                  REF-0014\nHH-0015  Z04   OXY           5                  REF-0015\nHH-0016  Z04   OXY           5                  REF-0016\nHH-0017  Z04   OXY           5                  REF-0017\nIf a person is in danger, call emergency services first.\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "export-codes",
+      "--db",
+      "{DB}",
+      "--out",
+      "{OUT}",
+      "--columns",
+      "zone,code"
+    ],
+    "exit": 0,
+    "stdout": "skipped_expired=3\nexport: wrote 10 rows to {OUT}\n",
+    "stderr": "",
+    "file": "zone,code\nZ03,HH-0001\nZ03,HH-0002\nZ03,HH-0003\nZ03,HH-0004\nZ03,HH-0005\nZ04,HH-0013\nZ04,HH-0014\nZ04,HH-0015\nZ04,HH-0016\nZ04,HH-0017\n"
+  },
+  {
+    "argv": [
+      "purge",
+      "--db",
+      "{DB}"
+    ],
+    "exit": 0,
+    "stdout": "purge: deleted 3\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "outage",
+      "--db",
+      "{DB}",
+      "--zone",
+      "Z03"
+    ],
+    "exit": 0,
+    "stdout": "zone=Z03 households=5 skipped_expired=0\ncode     zone  device_class  backup_hours_left  contact_ref\nHH-0001  Z03   OXY           0                  REF-0001\nHH-0003  Z03   OXY           5                  REF-0003\nHH-0004  Z03   OXY           5                  REF-0004\nHH-0005  Z03   OXY           48                 REF-0005\nHH-0002  Z03   OXY           168                REF-0002\nIf a person is in danger, call emergency services first.\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "outage",
+      "--db",
+      "{DB}",
+      "--zone",
+      "Zbad"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "error: PRV002 zone must match Z\\d{2}\n"
+  },
+  {
+    "argv": [
+      "outage",
+      "--db",
+      "{DB}",
+      "--zone",
+      "Z03",
+      "--hours",
+      "-1"
+    ],
+    "exit": 2,
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "outage",
+      "--db",
+      "none.db",
+      "--zone",
+      "Z03"
+    ],
+    "exit": 2,
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "outage",
+      "--db",
+      "{DB}",
+      "--zone",
+      "Z03",
+      "--format",
+      "xml"
+    ],
+    "exit": 2,
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "purge",
+      "--db",
+      "{DB}",
+      "--today",
+      "2026-13-40"
+    ],
+    "exit": 2,
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "export-codes",
+      "--db",
+      "{DB}",
+      "--out",
+      "{OUT}",
+      "--columns",
+      "code,zone,contact_ref"
+    ],
+    "exit": 2,
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "withdraw",
+      "--db",
+      "{DB}",
+      "--code",
+      "HH-0999"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "error: PRV005 no record for HH-0999\n"
+  },
+  {
+    "argv": [
+      "renew",
+      "--db",
+      "{DB}",
+      "--code",
+      "HH-0999",
+      "--consent-date",
+      "2026-06-15"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "error: no record for HH-0999\n"
+  },
+  {
+    "argv": [
+      "add",
+      "--db",
+      "{DB}",
+      "--code",
+      "HH-0020",
+      "--zone",
+      "Z03",
+      "--device-class",
+      "OXY",
+      "--backup-hours",
+      "169",
+      "--contact-ref",
+      "REF-0020",
+      "--consent-date",
+      "2026-06-15"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "error: PRV002 backup_hours must be 0 to 168\n"
+  },
+  {
+    "argv": [
+      "add",
+      "--db",
+      "{DB}",
+      "--code",
+      "HH-0021",
+      "--zone",
+      "Z03",
+      "--device-class",
+      "OXY",
+      "--backup-hours",
+      "-1",
+      "--contact-ref",
+      "REF-0021",
+      "--consent-date",
+      "2026-06-15"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "error: PRV002 backup_hours must be 0 to 168\n"
+  },
+  {
+    "argv": [
+      "add",
+      "--db",
+      "{DB}",
+      "--code",
+      "HH-0022",
+      "--zone",
+      "Z03",
+      "--device-class",
+      "OXY",
+      "--backup-hours",
+      "5",
+      "--contact-ref",
+      "REF-0022",
+      "--consent-date",
+      "2026-06-16"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "error: PRV003 consent date is in the future\n"
+  },
+  {
+    "argv": [
+      "add",
+      "--db",
+      "{DB}",
+      "--code",
+      "HH-0023",
+      "--zone",
+      "Z03",
+      "--device-class",
+      "OXY",
+      "--backup-hours",
+      "5",
+      "--contact-ref",
+      "REF-0023",
+      "--consent-date",
+      "2026-05-16"
+    ],
+    "exit": 0,
+    "stdout": "add: HH-0023 consent_expires=2027-05-16\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "add",
+      "--db",
+      "{DB}",
+      "--code",
+      "HH-0024",
+      "--zone",
+      "Z03",
+      "--device-class",
+      "OXY",
+      "--backup-hours",
+      "5",
+      "--contact-ref",
+      "REF-0024",
+      "--consent-date",
+      "2026-05-15"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "error: PRV003 consent date is older than 30 days\n"
+  },
+  {
+    "argv": [
+      "add",
+      "--db",
+      "{DB}",
+      "--code",
+      "HH-0025",
+      "--zone",
+      "Z03",
+      "--device-class",
+      "OXY",
+      "--backup-hours",
+      "5",
+      "--contact-ref",
+      "REF-0025",
+      "--consent-date",
+      "2026-06-15",
+      "--months",
+      "13"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "error: PRV003 months must be 1 to 12\n"
+  },
+  {
+    "argv": [
+      "add",
+      "--db",
+      "{DB}",
+      "--code",
+      "HH-0026",
+      "--zone",
+      "Z03",
+      "--device-class",
+      "OXY",
+      "--backup-hours",
+      "5",
+      "--contact-ref",
+      "REF-0026",
+      "--consent-date",
+      "2026-05-31",
+      "--months",
+      "1"
+    ],
+    "exit": 0,
+    "stdout": "add: HH-0026 consent_expires=2026-06-30\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "add",
+      "--db",
+      "{DB}",
+      "--code",
+      "HH-0027",
+      "--zone",
+      "Z03",
+      "--device-class",
+      "TOASTER",
+      "--backup-hours",
+      "5",
+      "--contact-ref",
+      "REF-0027",
+      "--consent-date",
+      "2026-06-15"
+    ],
+    "exit": 2,
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "add",
+      "--db",
+      "{DB}",
+      "--code",
+      "HH-0028",
+      "--zone",
+      "Z03",
+      "--device-class",
+      "OXY",
+      "--backup-hours",
+      "5",
+      "--contact-ref",
+      "REF-0028",
+      "--consent-date",
+      "2026-06-15",
+      "--note",
+      "free text"
+    ],
+    "exit": 2,
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "add",
+      "--db",
+      "{DB}",
+      "--code",
+      "HH-0003",
+      "--zone",
+      "Z03",
+      "--device-class",
+      "OXY",
+      "--backup-hours",
+      "5",
+      "--contact-ref",
+      "REF-0003",
+      "--consent-date",
+      "2026-06-15"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "error: code already exists: HH-0003\n"
+  },
+  {
+    "argv": [
+      "add",
+      "--db",
+      "{DB}",
+      "--code",
+      "HH-0029",
+      "--zone",
+      "Z03",
+      "--device-class",
+      "OXY",
+      "--backup-hours",
+      "5",
+      "--contact-ref",
+      "REF-0029",
+      "--consent-date",
+      "June 15"
+    ],
+    "exit": 2,
+    "stdout": ""
+  },
+  {
+    "argv": [
+      "add",
+      "--db",
+      "{DB}",
+      "--code",
+      "Sample Placeholder",
+      "--zone",
+      "Z03",
+      "--device-class",
+      "OXY",
+      "--backup-hours",
+      "5",
+      "--contact-ref",
+      "REF-0001",
+      "--consent-date",
+      "2026-06-15"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "error: PRV002 code looks like name; use a code\n"
+  },
+  {
+    "argv": [
+      "scan",
+      "--db",
+      "{DB}"
+    ],
+    "exit": 0,
+    "stdout": "scan: 0 findings\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "audit-verify",
+      "--db",
+      "{DB}"
+    ],
+    "exit": 0,
+    "stdout": "audit: OK rows=10\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "frobnicate",
+      "--db",
+      "{DB}"
+    ],
+    "exit": 2,
+    "stdout": ""
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "argv": [
+      "audit-verify",
+      "--db",
+      "{DB}"
+    ],
+    "exit": 1,
+    "stdout": "audit: BAD first_bad_id=1\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "scan",
+      "--db",
+      "{DB}"
+    ],
+    "exit": 1,
+    "stdout": "finding: table=household rowid=1 rule=email\nfinding: table=household rowid=2 rule=phone\nfinding: table=household rowid=3 rule=ssn\nfinding: table=household rowid=4 rule=street\nfinding: table=household rowid=5 rule=name\nfinding: table=notes rowid=2 rule=name\nscan: 6 findings\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "outage",
+      "--db",
+      "{DB}",
+      "--zone",
+      "Z05"
+    ],
+    "exit": 1,
+    "stdout": "zone too small\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "outage",
+      "--db",
+      "{DB}",
+      "--zone",
+      "Z03",
+      "--format",
+      "csv"
+    ],
+    "exit": 0,
+    "stdout": "code,zone,device_class,backup_hours_left,contact_ref\nHH-0001,Z03,OXY,10,REF-0001\nHH-0002,Z03,OXY,10,REF-0002\nHH-0003,Z03,OXY,10,REF-0003\nHH-0004,Z03,OXY,10,REF-0004\nHH-0005,Z03,OXY,10,REF-0005\n",
+    "stderr": "zone=Z03 households=5 skipped_expired=0\n"
+  },
+  {
+    "argv": [
+      "audit-verify",
+      "--db",
+      "{DB}"
+    ],
+    "exit": 1,
+    "stdout": "audit: BAD first_bad_id=1\n",
+    "stderr": ""
+  }
+]

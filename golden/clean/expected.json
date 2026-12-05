@@ -1,0 +1,175 @@
+[
+  {
+    "argv": [
+      "outage",
+      "--db",
+      "{DB}",
+      "--zone",
+      "Z03",
+      "--hours",
+      "6"
+    ],
+    "exit": 0,
+    "stdout": "zone=Z03 households=6 skipped_expired=0\ncode     zone  device_class  backup_hours_left  contact_ref\nHH-0002  Z03   VENT          0                  REF-0002\nHH-0003  Z03   CPAP          0                  REF-0003\nHH-0004  Z03   PUMP          0                  REF-0004\nHH-0006  Z03   OXY           2                  REF-0006\nHH-0001  Z03   OXY           6                  REF-0001\nHH-0005  Z03   OTHER         34                 REF-0005\nIf a person is in danger, call emergency services first.\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "outage",
+      "--db",
+      "{DB}",
+      "--zone",
+      "Z03",
+      "--format",
+      "csv"
+    ],
+    "exit": 0,
+    "stdout": "code,zone,device_class,backup_hours_left,contact_ref\nHH-0003,Z03,CPAP,0,REF-0003\nHH-0002,Z03,VENT,3,REF-0002\nHH-0004,Z03,PUMP,3,REF-0004\nHH-0006,Z03,OXY,8,REF-0006\nHH-0001,Z03,OXY,12,REF-0001\nHH-0005,Z03,OTHER,40,REF-0005\n",
+    "stderr": "zone=Z03 households=6 skipped_expired=0\n"
+  },
+  {
+    "argv": [
+      "outage",
+      "--db",
+      "{DB}",
+      "--zone",
+      "Z03",
+      "--hours",
+      "10",
+      "--format",
+      "csv"
+    ],
+    "exit": 0,
+    "stdout": "code,zone,device_class,backup_hours_left,contact_ref\nHH-0002,Z03,VENT,0,REF-0002\nHH-0003,Z03,CPAP,0,REF-0003\nHH-0004,Z03,PUMP,0,REF-0004\nHH-0006,Z03,OXY,0,REF-0006\nHH-0001,Z03,OXY,2,REF-0001\nHH-0005,Z03,OTHER,30,REF-0005\n",
+    "stderr": "zone=Z03 households=6 skipped_expired=0\n"
+  },
+  {
+    "argv": [
+      "scan",
+      "--db",
+      "{DB}"
+    ],
+    "exit": 0,
+    "stdout": "scan: 0 findings\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "audit-verify",
+      "--db",
+      "{DB}"
+    ],
+    "exit": 0,
+    "stdout": "audit: OK rows=5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "export-codes",
+      "--db",
+      "{DB}",
+      "--out",
+      "{OUT}"
+    ],
+    "exit": 0,
+    "stdout": "skipped_expired=0\nexport: wrote 7 rows to {OUT}\n",
+    "stderr": "",
+    "file": "code,zone\nHH-0001,Z03\nHH-0002,Z03\nHH-0003,Z03\nHH-0004,Z03\nHH-0005,Z03\nHH-0006,Z03\nHH-0007,Z04\n"
+  },
+  {
+    "argv": [
+      "purge",
+      "--db",
+      "{DB}",
+      "--today",
+      "2000-01-01"
+    ],
+    "exit": 0,
+    "stdout": "purge: deleted 0\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "add",
+      "--db",
+      "{DB}",
+      "--code",
+      "HH-0008",
+      "--zone",
+      "Z03",
+      "--device-class",
+      "OXY",
+      "--backup-hours",
+      "5",
+      "--contact-ref",
+      "REF-0008",
+      "--consent-date",
+      "2026-06-15"
+    ],
+    "exit": 0,
+    "stdout": "add: HH-0008 consent_expires=2027-06-15\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "renew",
+      "--db",
+      "{DB}",
+      "--code",
+      "HH-0008",
+      "--consent-date",
+      "2026-06-10",
+      "--months",
+      "6"
+    ],
+    "exit": 0,
+    "stdout": "renew: HH-0008 consent_expires=2026-12-10\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "outage",
+      "--db",
+      "{DB}",
+      "--zone",
+      "Z03",
+      "--hours",
+      "1"
+    ],
+    "exit": 0,
+    "stdout": "zone=Z03 households=7 skipped_expired=0\ncode     zone  device_class  backup_hours_left  contact_ref\nHH-0003  Z03   CPAP          0                  REF-0003\nHH-0002  Z03   VENT          2                  REF-0002\nHH-0004  Z03   PUMP          2                  REF-0004\nHH-0008  Z03   OXY           4                  REF-0008\nHH-0006  Z03   OXY           7                  REF-0006\nHH-0001  Z03   OXY           11                 REF-0001\nHH-0005  Z03   OTHER         39                 REF-0005\nIf a person is in danger, call emergency services first.\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "withdraw",
+      "--db",
+      "{DB}",
+      "--code",
+      "HH-0008"
+    ],
+    "exit": 0,
+    "stdout": "withdraw: HH-0008 deleted\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "scan",
+      "--db",
+      "{DB}"
+    ],
+    "exit": 0,
+    "stdout": "scan: 0 findings\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "audit-verify",
+      "--db",
+      "{DB}"
+    ],
+    "exit": 0,
+    "stdout": "audit: OK rows=12\n",
+    "stderr": ""
+  }
+]
